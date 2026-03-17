@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Weather</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+
+        <div class="app">
+
+            <div class="search-section">
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Search city..."
+                />
+                <button id="search-btn">Search</button>
+            </div>
+
+            <div class="weather-card" id="weahter-card">
+
+                <div class="weather-header">
+                    <div>
+                        <h1 id="city-name">--</h1>
+                        <p id="weather-desc">--</p>
+                    </div>
+                    <div id="weather-icon" class="weather-icon">--</div>
+                </div>
+
+                <div class="temp-section">
+                    <span id="temperature" class="temp">--</span>
+                    <span class="temp-unit">°F</span>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Feels Like</span>
+                        <span class="detail-value" id="feels-like">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="humidity">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind</span>
+                        <span class="detail-value" id="wind">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Visibility</span>
+                        <span class="detail-value" id="visibility">--</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="error-message" id="error-message"></p>
+
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
