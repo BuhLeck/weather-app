@@ -37,17 +37,34 @@ async function fetchWeather(city) {
     try {
         errorMessage.textContent = '';
 
-        const response = await fetch(
-            `${apiUrl}?q=${city}&appid=${apiKey}`
+        const geoResponse = await fetch(
+            `https://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${apiKey}`
+
         );
 
-        if (!response.ok) {
+        const geoData = await geoResponse.json();
+
+        if (!geoData.length) {
             throw new Error('City not found');
         }
 
-        const data = await response.json();
+        const {lat, lon, name, state, country } = geoData[0];
 
-        cityName.textContent = `${data.name}, ${data.sys.country}`;
+        const weatherResponse = await fetch(
+            `${apiUrl}?lat=${lat}&lon=${lon}&appid=${apiKey}`
+        );
+
+        if (!weatherResponse.ok) {
+            throw new Error('Weather data unavailable');
+        }
+
+        const data = await weatherResponse.json();
+
+        const locationLine = state
+            ? `${name}, ${state}, ${country}`
+            : `${name}, ${country}`;
+
+        cityName.textContent = locationLine;
         weatherDesc.textContent = data.weather[0].description;
         weatherIcon.textContent = getWeatherIcon(data.weather[0].main);
         temperature.textContent = kelvinToFahrenheit(data.main.temp);
