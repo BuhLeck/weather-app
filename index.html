@@ -11,11 +11,15 @@
         <div class="app">
 
             <div class="search-section">
-                <input
-                    type="text"
-                    id="city-input"
-                    placeholder="Search city..."
-                />
+                <div class="search-wrapper">
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Search city..."
+                        autocomplete="off"
+                    />
+                    <div class="suggestions-dropdown" id="suggestions-dropdown"></div>
+                </div>
                 <button id="search-btn">Search</button>
             </div>
 
